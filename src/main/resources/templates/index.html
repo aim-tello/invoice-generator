@@ -59,7 +59,7 @@
         vertical-align: top;
       }
 
-      .invoice-box table tr td:nth-child(2) {
+      .invoice-box table tr td:nth-child(4) {
         text-align: right;
       }
 
@@ -95,7 +95,7 @@
         border-bottom: none;
       }
 
-      .invoice-box table tr.total td:nth-child(2) {
+      .invoice-box table tr.total td:nth-child(4) {
         border-top: 2px solid #eee;
         font-weight: bold;
       }
@@ -125,7 +125,7 @@
     <div class="invoice-box">
       <table>
         <tr class="top">
-          <td colspan="2">
+          <td colspan="4">
             <table>
               <tr>
                 <td class="title">
@@ -135,7 +135,8 @@
                     alt="Company logo"
                   />
                 </td>
-
+                <td></td>
+                <td></td>
                 <td>
                   Presupuesto #: 123<br />
                   Creado: {fechaCreacion}<br />
@@ -147,7 +148,7 @@
         </tr>
 
         <tr class="information">
-          <td colspan="2">
+          <td colspan="4">
             <table>
               <tr>
                 <td>
@@ -156,57 +157,59 @@
                   &Aacute;lamo industrial, C.P. 45560 <br />
                   San Pedro Tlaquepaque, Jalisco
                 </td>
-
-                <td>
-                  Acme Corp.<br />
-                  John Doe<br />
-                  john@example.com
-                </td>
+                <td></td>
+                <td></td>
+                <td>{contenido.cliente}</td>
               </tr>
             </table>
           </td>
         </tr>
 
         <tr class="heading">
-          <td>Payment Method</td>
+          <td>Nombre</td>
 
-          <td>Check #</td>
+          <td>Cantidad</td>
+
+          <td>Costo unitario</td>
+
+          <td>Total</td>
         </tr>
 
-        <tr class="details">
-          <td>Check</td>
-
-          <td>1000</td>
+        {#for articulo in contenido.articulos}
+        <tr class="{articulo_hasNext ? 'item' : 'item last'}">
+          <td>{articulo.nombre}</td>
+          <td>{articulo.cantidad}</td>
+          <td>{articulo.costoUnitario}</td>
+          <td>{articulo.total}</td>
         </tr>
-
-        <tr class="heading">
-          <td>Item</td>
-
-          <td>Price</td>
-        </tr>
-
-        <tr class="item">
-          <td>Website design</td>
-
-          <td>$300.00</td>
-        </tr>
-
-        <tr class="item">
-          <td>Hosting (3 months)</td>
-
-          <td>$75.00</td>
-        </tr>
-
-        <tr class="item last">
-          <td>Domain name (1 year)</td>
-
-          <td>$10.00</td>
-        </tr>
+        {/for}
 
         <tr class="total">
           <td></td>
-
-          <td>Total: $385.00</td>
+          <td></td>
+          <td></td>
+          <td>Subtotal: ${contenido.subtotal}</td>
+        </tr>
+        {#if contenido.hasIsr}
+        <tr class="total">
+          <td></td>
+          <td></td>
+          <td></td>
+          <td>ISR: ${contenido.isr}</td>
+        </tr>
+        {/if} {#if contenido.hasIva}
+        <tr class="total">
+          <td></td>
+          <td></td>
+          <td></td>
+          <td>IVA: ${contenido.iva}</td>
+        </tr>
+        {/if}
+        <tr class="total">
+          <td></td>
+          <td></td>
+          <td></td>
+          <td>Total: ${contenido.total}</td>
         </tr>
       </table>
     </div>

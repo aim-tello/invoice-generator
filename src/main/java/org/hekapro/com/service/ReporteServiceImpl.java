@@ -5,9 +5,11 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
+import org.hekapro.com.model.ArticuloPresupuesto;
 import org.hekapro.com.model.ContenidoReporte;
 import org.xhtmlrenderer.pdf.ITextRenderer;
 
@@ -52,15 +54,23 @@ public class ReporteServiceImpl implements ReporteService {
     @Override
     public Map<String, Object> llenaReporte() {
         Map<String, Object> datos = new HashMap<>();
+        ContenidoReporte contenido = new ContenidoReporte();
+        contenido.setCliente("Andres");
+        contenido.setHasIva(true);
+        List<ArticuloPresupuesto> articulos = List.of(
+                new ArticuloPresupuesto("Hosting (3 meses)", 1, 75),
+                new ArticuloPresupuesto("Dominio (1 anio)", 1, 10),
+                new ArticuloPresupuesto("Disenio de sitio web", 1, 300));
+        contenido.setArticulos(articulos);
+        contenido.setHasIsr(true);
 
-        datos.put("nombre", "Andres");
+        datos.put("contenido", contenido);
         llenaInformacionComun(datos);
         return datos;
     }
 
     @Override
     public Map<String, Object> llenaReporte(ContenidoReporte contenido) {
-        // TODO Auto-generated method stub
         Map<String, Object> datos = new HashMap<>();
         datos.put("contenido", contenido);
         return datos;
@@ -84,5 +94,4 @@ public class ReporteServiceImpl implements ReporteService {
         return "";
     }
 
-    
 }
