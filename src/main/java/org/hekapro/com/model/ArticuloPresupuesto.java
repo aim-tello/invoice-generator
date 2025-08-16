@@ -10,6 +10,9 @@ public class ArticuloPresupuesto {
     private Double costoUnitario;
     private Double total;
 
+    public ArticuloPresupuesto() {
+    }
+
     public ArticuloPresupuesto(String string, int i, double j) {
         this.nombre = string;
         this.cantidad = i;

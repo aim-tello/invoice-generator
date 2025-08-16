@@ -43,7 +43,7 @@ public class ReporteServiceImpl implements ReporteService {
 
             return Response.ok(baos.toByteArray())
                     .type("application/pdf")
-                    .header("Content-Disposition", "inline; filename=\"reporte.pdf\"")
+                    .header("Content-Disposition", "attachment; filename=\"reporte.pdf\"")
                     .build();
         } catch (Exception e) {
             Log.debug(e);
@@ -73,6 +73,7 @@ public class ReporteServiceImpl implements ReporteService {
     public Map<String, Object> llenaReporte(ContenidoReporte contenido) {
         Map<String, Object> datos = new HashMap<>();
         datos.put("contenido", contenido);
+        llenaInformacionComun(datos);
         return datos;
     }
 
